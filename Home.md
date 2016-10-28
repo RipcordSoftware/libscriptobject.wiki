@@ -26,7 +26,9 @@ Early scripting engines stored objects as key-value pairs, usually with fast loo
 
 As an optimization the V8 scripting engine actually generates static code when it encounters a new object 'type' and then loads the type definition as a dynamic module. In essence it is like knowing and statically defining the type at the compilation stage and embedding it in your applications binary. The CPU and memory performance gains of this technique were a major contributor to the early JavaScript performance lead held by V8.
 
-In libscriptobject we don't generate code-on-the-fly to describe objects.
+In libscriptobject we don't generate code-on-the-fly to describe objects. When a new object is created the number of fields, their names and types are compared to known objects and if there is a match the object definition is re-used. This functionality is called the key-cache. In this way libscriptobject keeps memory overhead low and still gains from fast field name look-ups without needing exotic optimizations.
+
+There is a catch to using shared object definitions, either by code-generation or shared key-value lookup. If objects have fields with randomly generated field names (i.e. GUIDs) then the performance gains are lost and the system performance may actually degrade substantially. In this case libscriptobject can create objects bypassing the key-cache.
 
 ##Limitations
 Objects and arrays are immutable with one exception: You may change the value of a string field as long as the new string is equal in length or shorter than the previous string. The object or array is not re-allocated, the new string data is simply written over the old string data and the string length is updated in the object metadata.
