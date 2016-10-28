@@ -10,7 +10,7 @@ libscriptobject can support complex hierarchies of objects and arrays. An object
 
 Values are expressed as strings, integers, floats, booleans, nulls and undefined. Objects, arrays and values are generally immutable in libscriptobject with one exception. It is possible to change the value of a string field in an object or an array - within limitations. Otherwise objects or arrays must be cloned to be modified.
 
-###Objects and arrays are self-describing
+###Objects and Arrays are Self-Describing
 In libscriptobject all objects and arrays expose members which allow callers to determine the number of fields, their types, their names and their values that they contain.
 
 ##Limitations
