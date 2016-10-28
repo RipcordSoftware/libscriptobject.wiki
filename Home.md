@@ -22,4 +22,4 @@ For example, in JavaScript this may manifest itself as the following code:
 ```
 
 ##Limitations
-Objects and arrays are immutable.
+Objects and arrays are immutable with one exception: You may change the value of a string field as long as the new string is equal in length or shorter than the previous string. The object or array is not re-allocated, the new string data is simply written over the old string data and the string length is updated in the object metadata.
