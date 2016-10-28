@@ -21,5 +21,12 @@ For example, in JavaScript this may manifest itself as the following code:
 }
 ```
 
+###Objects are Usually Very Similar
+Early scripting engines stored objects as key-value pairs, usually with fast lookup. Scripting engine developers soon noticed that most objects processed by their engines looked the same (same fields, same types, etc.). Therefore duplicating the key-value lookup in each instance was rather wasteful on CPU and memory. 
+
+As an optimization the V8 scripting engine actually generates static code when it encounters a new object 'type' and then loads the type definition as a dynamic module. In essence it is like knowing and statically defining the type at the compilation stage and embedding it in your applications binary. The CPU and memory performance gains of this technique were a major contributor to the early JavaScript performance lead held by V8.
+
+In libscriptobject we don't generate code-on-the-fly to describe objects.
+
 ##Limitations
 Objects and arrays are immutable with one exception: You may change the value of a string field as long as the new string is equal in length or shorter than the previous string. The object or array is not re-allocated, the new string data is simply written over the old string data and the string length is updated in the object metadata.
