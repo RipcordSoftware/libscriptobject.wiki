@@ -6,4 +6,8 @@
 
 [[Factories and Sources | API:-Factories and Sources]]
 
+[[Script Objects | API:-Script Objects]]
+
+[[Script Arrays | API:-Script Arrays]]
+
 [[Exceptions | API:-Exceptions]]
