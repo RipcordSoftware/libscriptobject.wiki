@@ -14,6 +14,10 @@ API
 
 [[Exceptions | API:-Exceptions]]
 
+[[JSON | API:-JSON]]
+
+[[msgpack | API:-msgpack]]
+
 ***
 
 [[Examples | Examples]]
