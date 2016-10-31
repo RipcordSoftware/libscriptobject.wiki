@@ -2,4 +2,4 @@
 
 API
 
-[[API:-Exceptions | API:-Exceptions]]
+[[Exceptions | API:-Exceptions]]
