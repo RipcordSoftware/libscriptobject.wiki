@@ -31,7 +31,7 @@ In libscriptobject we don't generate code-on-the-fly to describe objects. When a
 There is a catch to using shared object definitions, either by code-generation or shared key-value lookup. If objects have fields with randomly generated field names (i.e. GUIDs) then the performance gains are lost and the system performance may actually degrade substantially. In this case libscriptobject can create objects bypassing the key-cache.
 
 ##Object and Array Factories
-Objects and arrays are created by their respective specialized factory classes. To create either an object or an array you need to defined a source for the instance. The factory decouples the creation process from the technicalities of the object source. In this way you can create objects from JSON, msgpack, from the script engine or from any source which can describe the object to be created.
+Objects and arrays are created by their respective specialized factory classes. To create either an object or an array you need to define a source for the instance. The factory decouples the creation process from the technicalities of the object source. In this way you can create objects from JSON, msgpack, from the script engine or from any source which can describe the object to be created.
 
 ##Limitations
 Objects and arrays are immutable with one exception: You may change the value of a string field as long as the new string is equal in length or shorter than the previous string. The object or array is not re-allocated, the new string data is simply written over the old string data and the string length is updated in the object metadata.
