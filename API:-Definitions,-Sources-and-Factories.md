@@ -65,4 +65,7 @@ public:
 
 The `CreateObject` method takes a source parameter and creates the new object instance, it is that simple, now go script.
 
-Ok, so not so fast. `libscriptobject` really starts at `CreateObject`, the source is up to you.
+Ok, so not so fast. `libscriptobject` really begins at `CreateObject`, we don't give you a re-usable source class since that defeats the purpose of the factory. You define the source and we create the object, that is contract. In that way the object source can be anything you like, the factory does not care.
+
+To make your life easier we provide a JSON source and a msgpack source. You could easily add a custom Protocol Buffers source and the factory will create the object instances you need. If you link `libscriptobject` to a scripting engine you can consume all your objects regardless of source - and that really is the end goal of this library.
+
