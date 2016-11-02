@@ -94,6 +94,7 @@ Creating a scriptable object instance is now simple:
 MySource source;
 auto obj = ScriptObjectFactory::CreateObject(source);
 
-// output the field value to stdout (getInt32 is a member of ScriptObject, don't confuse this with ScriptObjectSource)
+// output the field value to stdout (getInt32 is a member of ScriptObject
+// don't confuse this with ScriptObjectSource)
 std::cout << obj->getInt32("test") << std::endl;
 ```
