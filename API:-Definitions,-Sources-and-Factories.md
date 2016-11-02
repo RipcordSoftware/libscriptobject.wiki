@@ -99,4 +99,4 @@ auto obj = ScriptObjectFactory::CreateObject(source);
 std::cout << obj->getInt32("test") << std::endl;
 ```
 
-For a better insight into object sources check out the [JSON](/libscriptobject/blob/master/src/libscriptobject_gason/script_object_json_source.h) and msgpack source code. 
+For a better insight into object sources check out the [JSON](/RipcordSoftware/libscriptobject/blob/master/src/libscriptobject_gason/script_object_json_source.h) and msgpack source code. 
