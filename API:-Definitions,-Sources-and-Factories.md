@@ -23,3 +23,6 @@ public:
 * `count` returns the number of fields in the object. 
 * `type` returns the type of the field at the supplied index. 
 * `name` returns the null terminated name of the field and `length` the number of characters occupied by the `name`.
+
+##Object Sources
+`ScriptObjectSource`, derived from `ScriptObjectDefinition` provides methods to query the source field values which will ultimately be assigned to the new object in the factory.
