@@ -1,1 +1,15 @@
-TBC
+##Object Definitions
+Dynamic objects must be able to describe themselves. The base class of all scripts object `ScriptObjectDefinition` exposes the methods required for clients to query object instances to determine the number of fields, their names and their types. In addition the class can calculate a hash based on the field names and types which can be used to lookup objects associated with the object (e.g. common keys).
+
+The class is defined as follows:
+```c++
+class ScriptObjectDefinition {
+public:
+    virtual unsigned count() const = 0;
+    virtual ScriptObjectType type(int index) const = 0;
+    virtual const char* name(int index) const = 0;    
+    virtual unsigned length(int index) const = 0;
+    
+    void CalculateHash(ScriptObjectHash digest) const;
+};
+````
