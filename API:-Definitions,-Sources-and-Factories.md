@@ -63,4 +63,6 @@ public:
 };
 ```
 
-The `CreateObject` method takes a source parameter and creates the new object instance.
+The `CreateObject` method takes a source parameter and creates the new object instance, it is that simple, now go script.
+
+Ok, so not so fast. `libscriptobject` really starts at `CreateObject`, the source is up to you.
