@@ -6,9 +6,7 @@ API
 
 [[Definitions, Sources and Factories | API:-Definitions, Sources and Factories]]
 
-[[Factories and Sources | API:-Factories and Sources]]
-
-[[Script Objects | API:-Script Objects]]
+[[Script Keys and Objects | API:-Script Keys and Objects]]
 
 [[Script Arrays | API:-Script Arrays]]
 
