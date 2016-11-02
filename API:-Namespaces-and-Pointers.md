@@ -6,7 +6,7 @@ Apologies if you find the nested namespaces a PITA, they are there for good reas
 #Pointers
 `libscriptobject` doesn't create normal C++ objects. They are optimized so they occupy a single allocated block regardless of how many fields, their types and values your supply. 
 
-Underneath we use `placement new` which makes using `std` pointers a bit funky. To keep things simple `libscriptobject` uses its own smart pointer type: `ScriptItemPtr`. The main benefit here is that the reference count value is part of the allocated memory block and not allocated separately.
+Underneath we use `placement new` which makes using `std` smart pointers a bit funky. To keep things simple `libscriptobject` uses its own smart pointer type: `ScriptItemPtr`. The main benefit here is that the reference count value is part of the allocated memory block and not allocated separately.
 
 `ScriptItemPtr` is defined as follows:
 ```c++
