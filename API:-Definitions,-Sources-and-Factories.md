@@ -69,3 +69,16 @@ Ok, so not so fast. `libscriptobject` really begins at `CreateObject`, we don't 
 
 To make your life easier we provide a JSON source and a msgpack source. You could easily add a custom Protocol Buffers source and the factory will create the object instances you need. If you link `libscriptobject` to a scripting engine you can consume all your objects regardless of source - and that really is the end goal of this library.
 
+Here is a (non-functional) source example just to illustrate what is going on here:
+```c++
+class MySource : public ScriptObjectSource {
+  // the ScriptObjectDefinition overrides
+  unsigned count() const override { return 1; }
+  ScriptObjectType type(int index) const override { return ScriptObjectType ::Int32; }
+  const char* name(int index) const override { return "test"; }
+  unsigned length(int index) const override { return 4; }
+
+  // the ScriptObjectSource overrides (all other gets omitted since they aren't used)
+  std::int32_t getInt32(int index) const override { return 42; }
+}
+```
