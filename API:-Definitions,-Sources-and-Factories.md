@@ -82,3 +82,8 @@ class MySource : public ScriptObjectSource {
   std::int32_t getInt32(int index) const override { return 42; }
 }
 ```
+
+This source described the following JavaScript object:
+```js
+{ "test": 42 }
+```
