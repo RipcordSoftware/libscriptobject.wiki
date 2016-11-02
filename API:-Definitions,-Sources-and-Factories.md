@@ -50,3 +50,17 @@ The methods in this class exclusively return values associated with fields in th
 * when all fields have been added the factory returns the new object to the caller
 
 When child objects are encountered in the object definition they are recursively passed to the factory which assigns the new child object instance on return. The same mechanism is used for arrays.
+
+##Object Factories
+The only mechanism offered by `libscriptobject` to create scriptable objects is the object factory. It is defined as follows:
+
+```c++
+class ScriptObjectFactory final {
+public:
+    static ScriptObjectPtr CreateObject(const ScriptObjectSource& source, bool useKeyCache = true);
+    static unsigned getCount();    
+    static unsigned long getTotalBytesAllocated();
+};
+```
+
+The `CreateObject` method takes a source parameter and creates the new object instance.
