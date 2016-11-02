@@ -30,3 +30,5 @@ public:
 ```
 
 You are most likely to encounter this pointer type when dealing with object or array instances. Integer, float, string and boolean fields are standard C++ data types.
+
+`ScriptItemPtr` is thread safe on all platforms.
