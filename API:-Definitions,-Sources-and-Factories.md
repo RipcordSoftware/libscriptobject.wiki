@@ -47,3 +47,6 @@ The methods in this class exclusively return values associated with fields in th
 * the factory asks for the number of fields in the source object
 * the factory enumerates each field, asking for its type, name and value
 * the factory adds the field to the new script object
+* when all fields have been added the factory returns the new object to the caller
+
+When child objects are encountered in the object definition they are recursively passed to the factory which assigns the new child object instance on return. The same mechanism is used for arrays.
