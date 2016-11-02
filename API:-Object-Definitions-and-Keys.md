@@ -1,5 +1,7 @@
 ##Object Definitions
-Dynamic objects must be able to describe themselves to be usable by scripting engines or other clients. The base class of all script objects `ScriptObjectDefinition` exposes the methods required by clients to query object instances to determine the number of fields, their names and their types. In addition the class can calculate a hash based on the field names and types which can be used to lookup metadata associated with the object (e.g. common keys).
+In order to create scriptable objects they must have a source which may be created statically or at runtime. `ScriptObjectDefinition` exposes methods to determine the number of fields, their names and their types in the source object.
+
+In addition the class can calculate a hash based on the field names and types which can be used by `libscriptobject` to lookup metadata associated with the object (e.g. common keys).
 
 The class is defined as follows:
 ```c++
