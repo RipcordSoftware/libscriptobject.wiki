@@ -72,6 +72,7 @@ To make your life easier we provide a JSON source and a msgpack source. You coul
 Here is a (non-functional) source example just to illustrate what is going on here:
 ```c++
 class MySource : public ScriptObjectSource {
+
   // the ScriptObjectDefinition overrides
   unsigned count() const override { return 1; }
   ScriptObjectType type(int index) const override { return ScriptObjectType ::Int32; }
@@ -88,7 +89,7 @@ This source describes the following JavaScript object:
 { "test": 42 }
 ```
 
-To create a scriptable object instance is now simple:
+Creating a scriptable object instance is now simple:
 ```c++
 MySource source;
 auto obj = ScriptObjectFactory::CreateObject(source);
