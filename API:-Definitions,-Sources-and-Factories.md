@@ -1,5 +1,10 @@
+#Overview
+Scriptable objects only exist at runtime. They are not C++ data types and may not be directly declared and initialized in your client code. Instead we create an object source and pass that to the object factory which returns us the object. 
+
+All object sources are derived from `ScriptObjectDefinition` and `ScriptObjectSource`, these two base classes allow the object factory to query the number of fields, their names and types and ultimately create the new object.
+
 ##Object Definitions
-In order to create scriptable objects they must have a source which may be created statically or at runtime. `ScriptObjectDefinition` exposes methods to determine the number of fields, their names and their types in the source object.
+`ScriptObjectDefinition` exposes methods to determine the number of fields, their names and their types in the source object.
 
 In addition the class can calculate a hash based on the field names and types which can be used by `libscriptobject` to lookup metadata associated with the object (e.g. common keys).
 
