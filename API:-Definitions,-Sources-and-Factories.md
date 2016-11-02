@@ -43,3 +43,7 @@ public:
     virtual const ScriptArrayPtr getArray(int index) const = 0;
 };
 ```
+The methods in this class exclusively return values associated with fields in the source object. When an object derived from `ScriptObjectSource` is passed to the object factory the new object is created as follows:
+* the factory asks for the number of fields in the source object
+* the factory enumerates each field, asking for its type, name and value
+* the factory adds the field to the new script object
