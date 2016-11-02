@@ -83,7 +83,13 @@ class MySource : public ScriptObjectSource {
 }
 ```
 
-This source described the following JavaScript object:
+This source describes the following JavaScript object:
 ```js
 { "test": 42 }
+```
+
+To create a scriptable object instance is now simple:
+```c++
+MySource source;
+auto obj = ScriptObjectFactory::CreateObject(source);
 ```
