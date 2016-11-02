@@ -20,4 +20,6 @@ public:
     void CalculateHash(ScriptObjectHash digest) const;
 };
 ````
-The `count` method returns the number of fields in the object. The `type` method the type of the field at the supplied index. The `name` method returns the null terminated name of the field and `length` the number of characters occupied by the `name`.
+* `count` returns the number of fields in the object. 
+* `type` returns the type of the field at the supplied index. 
+* `name` returns the null terminated name of the field and `length` the number of characters occupied by the `name`.
