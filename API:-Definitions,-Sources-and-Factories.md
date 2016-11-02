@@ -93,4 +93,5 @@ Creating a scriptable object instance is now simple:
 ```c++
 MySource source;
 auto obj = ScriptObjectFactory::CreateObject(source);
+std::cout << obj->getInt32("test") << std::endl;
 ```
