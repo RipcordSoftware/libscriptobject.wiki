@@ -76,8 +76,8 @@ class MySource : public ScriptObjectSource {
   // the ScriptObjectDefinition overrides
   unsigned count() const override { return 1; }
   ScriptObjectType type(int index) const override { return ScriptObjectType ::Int32; }
-  const char* name(int index) const override { return "test"; }
-  unsigned length(int index) const override { return 4; }
+  const char* name(int index) const override { return "the_answer"; }
+  unsigned length(int index) const override { return 10; }
 
   // the ScriptObjectSource overrides (all other gets omitted since they aren't used)
   std::int32_t getInt32(int index) const override { return 42; }
@@ -86,7 +86,7 @@ class MySource : public ScriptObjectSource {
 
 This source describes the following JavaScript object:
 ```js
-{ "test": 42 }
+{ "the_answer": 42 }
 ```
 
 Creating a scriptable object instance is now simple:
@@ -96,7 +96,7 @@ auto obj = ScriptObjectFactory::CreateObject(source);
 
 // output the field value to stdout (getInt32 is a member of ScriptObject
 // don't confuse this with ScriptObjectSource)
-std::cout << obj->getInt32("test") << std::endl;
+std::cout << obj->getInt32("the_answer") << std::endl;
 ```
 
 For a better insight into object sources check out the JSON ([h](/RipcordSoftware/libscriptobject/blob/master/src/libscriptobject_gason/script_object_json_source.h) and [cpp](/RipcordSoftware/libscriptobject/blob/master/src/libscriptobject_gason/script_object_json_source.cpp)) and msgpack ([h](/RipcordSoftware/libscriptobject/blob/master/src/libscriptobject_msgpack/script_object_msgpack_source.h) and [cpp](/RipcordSoftware/libscriptobject/blob/master/src/libscriptobject_msgpack/script_object_msgpack_source.cpp)) source code. 
