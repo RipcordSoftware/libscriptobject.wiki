@@ -17,4 +17,4 @@ This technique saves both memory and CPU time but has a number of limitations:
 Both of these issues defeat the type system but can be mitigated by libscriptobject:
 * Fields can be removed from objects, this results in the creation of a new object with new keys
 * Fields can be added to an object, this is done by merging objects together - much like JavaScript's Object.assign() function.
-* When objects are declared that are known to have random-like field names then the caller can elect out of sharing the object's keys.
+* When objects are declared that are known to have random-like field names the caller can elect out of sharing the object's keys.
