@@ -10,4 +10,11 @@ These two objects have fields x and y which both have the same types. Inside lib
 
 Being able to track type equivalence for scriptable objects is a useful optimization; we can store a single instance of the keys describing the type and refer to that instance from all type-equivalent objects. 
 
-This technique saves both memory and CPU time but has a number of limitations. What happens when fields change type or when fields are removed or added? Generally objects in libscriptobject are immutable.
+This technique saves both memory and CPU time but has a number of limitations: 
+* What happens when fields change type or when fields are removed or added? 
+* What happens if objects contain fields with random-like names (timestamps, GUIDs, etc.)?
+
+Both of these issues defeat the type system but can be mitigated by libscriptobject:
+* Fields can be removed from objects, this results in the creation of a new object with new keys
+* Fields can be added to an object, this is done by merging objects together - much like JavaScript's Object.assign() function.
+* When objects are declared that are known to have random-like field names then the caller can elect out of sharing the object's keys.
