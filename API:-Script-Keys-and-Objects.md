@@ -8,7 +8,7 @@ A key is made up from a field name and type (string, int, null, etc.), objects h
     var y = { theAnswer: -42, pi: -3.14159 };
 ```
 
-These two objects, x and y, have fields *pi* and *theAnswer* which have the same types in both objects. Inside libscriptobject the object instances x and y have keys which are used to describe the object, if we were to compare the keys (name and field type) then we could say the objects are the same 'type' since they are equivalent at the key level:
+These two objects, x and y, have fields *pi* and *theAnswer* which have the same type in both objects. Inside libscriptobject the object instances x and y have keys which are used to describe the object, if we were to compare the keys (name and field type) then we could say the objects are the same 'type' since they are equivalent at the key level:
 
 ```js
     var x = { pi: double, theAnswer: integer };
