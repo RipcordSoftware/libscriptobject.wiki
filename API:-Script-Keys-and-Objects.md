@@ -38,7 +38,7 @@ Assuming our embedded scripting engine can make external calls to resolve fields
     // create a scriptable object
     auto obj = ScriptObjectFactory::CreateObject(...);
 
-    // create an object in the scripting engine context
+    // create an object `myObj` in the scripting engine context
     EngineCreate("myObj", [&](const char* name) { return obj.getString(name); });
 
     // execute some script to return the value of the field `myField`
