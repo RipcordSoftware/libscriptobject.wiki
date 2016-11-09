@@ -32,3 +32,15 @@ Both of these issues defeat the type system but can be mitigated by libscriptobj
 ScriptObjects are created by the ScriptObjectFactory from a ScriptObjectSource object which defines the properties and values of the fields in the object.
 
 Callers can query the number of fields, their names, types and values. This type information can then in turn be exposed to a scripting engine allowing it access to the object as if it was a native script object instance.
+
+Assuming our embedded scripting engine can make external calls to resolve fields then we make expose an object to the scripting engine thus:
+```c++
+    // create a scriptable object
+    auto obj = ScriptObjectFactory::CreateObject(...);
+
+    // create an object in the scripting engine context
+    EngineCreate("myObj", [&](const char* name) { return obj.getString(name); });
+
+    // execute some script to return the value of the field `myField`
+    EngineExecute("return myObj.myField;");
+```
