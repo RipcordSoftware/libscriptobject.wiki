@@ -29,4 +29,6 @@ Both of these issues defeat the type system but can be mitigated by libscriptobj
 * When objects are declared that are known to have random-like field names the caller can elect out of sharing the object's keys.
 
 #Objects
-ScriptObjects are created by the ScriptObjectFactory from a ScriptObjectSource object which defines the the properties and values of the fields in the object.
+ScriptObjects are created by the ScriptObjectFactory from a ScriptObjectSource object which defines the properties and values of the fields in the object.
+
+Callers can query the number of fields, their names, types and values. This type information can then in turn be exposed to a scripting engine allowing it access to the object as if it was a native script object instance.
