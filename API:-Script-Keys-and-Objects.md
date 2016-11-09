@@ -6,7 +6,12 @@ ScriptObjectKeys and ScriptObjectKey are the underpinnings of the type system us
     var y = { theAnswer: 42, pi: 3.14159 };
 ```
 
-These two objects have fields x and y which both have the same types. Inside libscriptobject the object instances x and y both have keys which are used to describe the object, if we were to compare the keys (name and field type) then we could say the objects are the same 'type' since they are equivalent at the key level.
+These two objects, x and y, have fields *pi* and *theAnswer* which both have the same types. Inside libscriptobject the object instances x and y both have keys which are used to describe the object, if we were to compare the keys (name and field type) then we could say the objects are the same 'type' since they are equivalent at the key level.
+
+```js
+    var x = { pi: double, theAnswer: integer };
+    var y = { pi: double, theAnswer: integer }; // note the field order has changed
+```
 
 Being able to track type equivalence for scriptable objects is a useful optimization; we can store a single instance of the keys describing the type and refer to that instance from all type-equivalent objects. 
 
