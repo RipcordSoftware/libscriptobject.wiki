@@ -46,3 +46,5 @@ Assuming our embedded scripting engine can make external calls to resolve fields
 ```
 
 The example above shows a greatly simplified interaction between `ScriptObject` and a scripting engine. Typically you will have to provide type conversions, enumerate the objects fields by name, expose the object extents and handle exceptions.
+
+For more information on how to integrate with SpiderMonkey check out the following repo: @libjsapi.
