@@ -1,5 +1,5 @@
 #Keys
-ScriptObjectKeys and ScriptObjectKey are the underpinnings of the type system used by all scriptable objects in libscriptobject. 
+`ScriptObjectKeys` and `ScriptObjectKey` are the underpinnings of the type system used by all scriptable objects in libscriptobject. 
 
 A key is made up from a field name and type (string, int, null, etc.), objects have one or more keys  which ultimately describe the type of the object. Consider:
 
@@ -29,7 +29,7 @@ Both of these issues defeat the type system but can be mitigated by libscriptobj
 * When objects are declared that are known to have random-like field names the caller can elect out of sharing the object's keys.
 
 #Objects
-ScriptObjects are created by the ScriptObjectFactory from a ScriptObjectSource object which defines the properties and values of the fields in the object.
+`ScriptObjects` are created by the `ScriptObjectFactory` from a `ScriptObjectSource` object which defines the properties and values of the fields in the object.
 
 Callers can query the number of fields, their names, types and values. This type information can then in turn be exposed to a scripting engine allowing it access to the object as if it was a native script object instance.
 
