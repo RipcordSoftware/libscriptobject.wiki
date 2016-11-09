@@ -44,3 +44,5 @@ Assuming our embedded scripting engine can make external calls to resolve fields
     // execute some script to return the value of the field `myField`
     EngineExecute("return myObj.myField;");
 ```
+
+The example above shows a greatly simplified interaction between `ScriptObject` and a scripting engine. Typically you will have to provide type conversions, enumerate the objects fields by name, expose the object extents and handle exceptions.
